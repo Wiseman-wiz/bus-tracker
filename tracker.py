@@ -3,8 +3,10 @@ from datetime import datetime, timedelta
 
 DATES = ["2027-01-02", "2027-01-03", "2027-01-04"]
 LINERS = ["alps", "dltb"]
-BICOL = {"naga","legazpi","iriga","tabaco","gubat","matnog","daet",
-         "sorsogon","pili","daraga","goa","masbate","virac","bulan","ligao"}
+BICOL = {"bulan","daet","donsol","donsol, sorsogon","goa","gubat",
+         "guinobatan","iriga","lagonoy","legazpi","matnog","naga",
+         "polangui","sorsogon","sta. magdalena sorsogon","tabaco",
+         "pili","daraga","ligao","libmanan","masbate","virac","labo"}
 NTFY = os.environ.get("NTFY_TOPIC")
 SEEN = "seen.json"
 
@@ -35,6 +37,7 @@ for liner in LINERS:
                 and f"{d}T00:00:00.000Z" not in t.get("disabled_online_dates", [])
                 and f"{d}T00:00:00.000Z" not in t.get("disabled_dates", [])]
         print(f"{liner} {d}: {len(trips)} trips, {len(hits)} from Bicol")
+        print("   origins:", sorted({t.get("origin","") for t in trips}))
         for t in hits:
             tm = datetime.fromisoformat(t["time"].replace("Z", "+00:00")) + timedelta(hours=8)
             key = f'{t["_id"]}|{d}'
