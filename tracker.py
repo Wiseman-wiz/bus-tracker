@@ -1,5 +1,5 @@
 import json, os, urllib.request, urllib.error
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 DATES = ["2027-01-02", "2027-01-03", "2027-01-04"]
 LINERS = ["alps", "dltb"]
@@ -46,7 +46,11 @@ for liner in LINERS:
             if key not in seen:
                 seen.add(key)
                 new.append(line)
-
+now = datetime.now(timezone.utc) + timedelta(hours=8)
+hb = f"hb|{now:%Y-%m-%d}"
+if now.hour >= 8 and hb not in seen:
+    seen.add(hb)
+    new.insert(0, "Tracker still running. Checked all dates.")
 json.dump(sorted(seen), open(SEEN, "w"))
 if new and NTFY:
     urllib.request.urlopen(urllib.request.Request(
